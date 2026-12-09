@@ -15,6 +15,15 @@ except Exception:  # pragma: no cover
 BASE_DIR = Path(__file__).parent
 KB_DIR = BASE_DIR / "knowledge_base"
 
+import os
+
+try:
+    import streamlit as st
+    for _key in ["IBM_CLOUD_API_KEY", "WATSONX_PROJECT_ID", "WATSONX_URL", "WATSONX_MODEL_ID"]:
+        if _key in st.secrets and not os.environ.get(_key):
+            os.environ[_key] = str(st.secrets[_key])
+except Exception:
+    pass
 
 def get(key: str, default: str = "") -> str:
     value = os.getenv(key)
