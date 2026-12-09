@@ -1,0 +1,12 @@
+flowchart LR
+    U["Candidate<br/>Streamlit Web UI"] --> O
+    W["Candidate<br/>WhatsApp (Twilio Sandbox)"] --> F["Flask webhook<br/>whatsapp_bot.py"] --> O
+    O["Agent Orchestrator<br/>agent.py (ReAct loop)<br/>Plan - Retrieve - Evaluate - Adapt"]
+    O -->|"1. query"| R["RAG Retriever<br/>BM25 over knowledge_base/<br/>39 Q&A, 5 topics"]
+    R -->|"question + model answer + source"| O
+    O -->|"2. grade prompt"| G["IBM watsonx.ai<br/>IBM Granite model"]
+    G -->|"JSON score + feedback"| O
+    O --> GR["Guardrails<br/>keyword-coverage cap,<br/>short-answer cap, injection-safe prompt"]
+    GR --> FB["Feedback + citation<br/>+ adaptive next question"]
+    O --> D[("SQLite<br/>progress history")]
+    B["IBM Bob<br/>built and refined the code"] -.-> O
